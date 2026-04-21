@@ -1,6 +1,7 @@
 const insertButton = document.getElementById("insertButton");
 const flushButton = document.getElementById("flushButton");
 const visualLever = document.getElementById("visualLever");
+const insertZone = document.getElementById("insertZone");
 const toilet = document.getElementById("toilet");
 const personFrame = document.getElementById("personFrame");
 const personImage = document.getElementById("personImage");
@@ -150,6 +151,7 @@ window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
 insertButton.addEventListener("click", insertPerson);
 flushButton.addEventListener("click", flushToilet);
 visualLever.addEventListener("click", flushToilet);
+insertZone.addEventListener("click", insertPerson);
 
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
