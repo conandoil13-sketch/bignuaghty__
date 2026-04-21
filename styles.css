@@ -445,25 +445,25 @@ button:disabled {
   animation: dropIn 950ms cubic-bezier(0.2, 1, 0.34, 1) forwards;
 }
 
-.toilet.flushing .person-frame {
-  animation: flushSpin 2.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+.person-frame.flushing-cycle {
+  animation: flushSpin 1.28s cubic-bezier(0.12, 0.78, 0.18, 1) forwards;
 }
 
 .toilet.flushing .seat-hole {
-  animation: bowlPulse 2.2s ease-in forwards;
+  animation: bowlPulse 1s cubic-bezier(0.15, 0.8, 0.2, 1) forwards;
 }
 
 .toilet.flushing .water-surface {
-  animation: waterFlush 2.2s ease-in forwards;
+  animation: waterFlush 0.96s linear forwards;
 }
 
 .toilet.flushing .swirl-ring-a {
-  animation: swirlA 1.4s linear infinite;
+  animation: swirlA 0.5s linear infinite;
   opacity: 1;
 }
 
 .toilet.flushing .swirl-ring-b {
-  animation: swirlB 1s linear infinite;
+  animation: swirlB 0.36s linear infinite;
   opacity: 1;
 }
 
@@ -594,27 +594,28 @@ button:disabled {
 
 @keyframes flushSpin {
   0% {
-    transform: translateX(-50%) translateY(0) rotate(0deg) scale(1);
-    opacity: 1;
-    filter: blur(0);
-  }
-  25% {
-    transform: translateX(-43%) translateY(9%) rotate(115deg) scale(0.97);
+    transform: translate3d(-50%, 0, 0) rotate(0deg) scale(1);
     opacity: 1;
   }
-  52% {
-    transform: translateX(-57%) translateY(27%) rotate(300deg) scale(0.77);
-    opacity: 0.92;
+  18% {
+    transform: translate3d(-46%, 7%, 0) rotate(95deg) scale(0.97);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(-54%, 18%, 0) rotate(220deg) scale(0.84);
+    opacity: 0.95;
+  }
+  58% {
+    transform: translate3d(-52%, 33%, 0) rotate(360deg) scale(0.62);
+    opacity: 0.78;
   }
   78% {
-    transform: translateX(-49%) translateY(49%) rotate(560deg) scale(0.44);
-    opacity: 0.58;
-    filter: blur(0.8px);
+    transform: translate3d(-50%, 51%, 0) rotate(520deg) scale(0.34);
+    opacity: 0.42;
   }
   100% {
-    transform: translateX(-50%) translateY(74%) rotate(760deg) scale(0.12);
-    opacity: 0;
-    filter: blur(2px);
+    transform: translate3d(-50%, 72%, 0) rotate(660deg) scale(0.07);
+    opacity: 0.02;
   }
 }
 
@@ -632,26 +633,23 @@ button:disabled {
   0% {
     transform: scale(1);
   }
-  35% {
-    transform: scale(1.03);
+  28% {
+    transform: scale(1.035);
   }
   100% {
-    transform: scale(0.98);
+    transform: scale(0.975);
   }
 }
 
 @keyframes waterFlush {
   0% {
     transform: rotate(0deg) scale(1);
-    filter: saturate(1);
   }
   50% {
-    transform: rotate(220deg) scale(1.08);
-    filter: saturate(1.3);
+    transform: rotate(300deg) scale(1.08);
   }
   100% {
-    transform: rotate(640deg) scale(0.92);
-    filter: saturate(1.1);
+    transform: rotate(720deg) scale(0.92);
   }
 }
 

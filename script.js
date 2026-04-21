@@ -6,7 +6,11 @@ const personFrame = document.getElementById("personFrame");
 const personImage = document.getElementById("personImage");
 const photoFallback = document.getElementById("photoFallback");
 const countdownTimer = document.getElementById("countdownTimer");
-const flushDuration = 2550;
+// Rollback switch: set this back to 1 to restore single-flush behavior.
+const flushCycles = 4;
+const singleFlushDuration = 1320;
+const flushCycleGap = 40;
+const flushDuration = singleFlushDuration * flushCycles + flushCycleGap * (flushCycles - 1);
 const countdownTarget = new Date("2026-05-02T09:00:00+09:00").getTime();
 const videoId = "qJzRsQ_6i6k";
 const videoStart = 91;
@@ -74,22 +78,35 @@ function insertPerson() {
   playMiniVideo();
 }
 
+function runFlushCycle(cycleIndex = 0) {
+  toilet.classList.remove("flushing", "lever-pulled");
+  personFrame.classList.remove("flushing-cycle");
+  void toilet.offsetWidth;
+  toilet.classList.add("lever-pulled", "flushing");
+  personFrame.classList.add("flushing-cycle");
+
+  if (cycleIndex >= flushCycles - 1) {
+    return;
+  }
+
+  window.setTimeout(() => {
+    runFlushCycle(cycleIndex + 1);
+  }, singleFlushDuration + flushCycleGap);
+}
+
 function flushToilet() {
   if (!isInserted || isFlushing) return;
 
   isFlushing = true;
   flushButton.disabled = true;
   insertButton.disabled = true;
-
-  toilet.classList.add("lever-pulled");
-  void toilet.offsetWidth;
-  toilet.classList.add("flushing");
+  runFlushCycle();
 
   window.setTimeout(() => {
     isInserted = false;
     isFlushing = false;
     toilet.classList.remove("flushing", "lever-pulled");
-    personFrame.classList.remove("inserted");
+    personFrame.classList.remove("inserted", "flushing-cycle");
     flushButton.disabled = true;
     insertButton.disabled = false;
     stopMiniVideo();
