@@ -192,7 +192,7 @@ h1 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
-  margin-top: 1.3rem;
+  margin-top: 1rem;
 }
 
 button {
@@ -219,12 +219,13 @@ button:disabled {
 .action-button,
 .lever-button {
   width: 100%;
-  min-height: 58px;
-  padding: 1rem 1.1rem;
+  min-height: 54px;
+  padding: 0.9rem 1rem;
   border-radius: 1.2rem;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 800;
   box-shadow: 0 14px 30px rgba(35, 23, 28, 0.14);
+  white-space: nowrap;
 }
 
 .action-button {
@@ -241,9 +242,9 @@ button:disabled {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 48svh;
-  min-height: 48dvh;
-  padding-top: 0.5rem;
+  min-height: 44svh;
+  min-height: 44dvh;
+  padding-top: 0.25rem;
 }
 
 .spark {
@@ -519,7 +520,21 @@ button:disabled {
   }
 
   h1 {
-    font-size: clamp(2.2rem, 13vw, 3.3rem);
+    font-size: clamp(1.95rem, 10.8vw, 2.9rem);
+    line-height: 0.98;
+  }
+
+  .controls {
+    gap: 0.62rem;
+    margin-top: 0.85rem;
+  }
+
+  .action-button,
+  .lever-button {
+    min-height: 50px;
+    padding: 0.82rem 0.9rem;
+    font-size: 0.9rem;
+    border-radius: 1rem;
   }
 
   .subtitle {
@@ -540,12 +555,12 @@ button:disabled {
   }
 
   .toilet-stage {
-    min-height: 44svh;
-    min-height: 44dvh;
+    min-height: 38svh;
+    min-height: 38dvh;
   }
 
   .toilet {
-    width: min(96vw, 360px);
+    width: min(87vw, 330px);
   }
 
   .person-frame {
