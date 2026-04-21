@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+    />
+    <title>빅나티 변기 플러시</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="countdown-wrap">
+        <div class="countdown-card">
+          <p class="countdown-kicker">LIMITED TIME</p>
+          <p class="countdown-label">빅나티랑 홍원이랑 만나기까지</p>
+          <p class="countdown-time" id="countdownTimer">계산 중...</p>
+          <p class="countdown-meta">디데이: 2026년 5월 2일 오전 9시</p>
+        </div>
+      </section>
+
+      <main class="scene">
+        <section class="hero">
+          <h1>빅나티를 넣으세요!</h1>
+
+          <div class="controls">
+            <button class="action-button" id="insertButton">빅나티를 넣으세요!</button>
+            <button class="lever-button" id="flushButton" disabled>변기 레버 내리기</button>
+          </div>
+        </section>
+
+        <section class="toilet-stage">
+          <div class="spark spark-one"></div>
+          <div class="spark spark-two"></div>
+          <div class="spark spark-three"></div>
+
+          <div class="toilet" id="toilet">
+            <button class="toilet-lever" id="visualLever" aria-label="변기 레버"></button>
+            <div class="cistern">
+              <div class="cistern-shine"></div>
+            </div>
+
+            <div class="seat-ring">
+              <div class="seat-hole">
+                <div class="water-surface"></div>
+                <div class="swirl-ring swirl-ring-a"></div>
+                <div class="swirl-ring swirl-ring-b"></div>
+                <div class="drain-glow"></div>
+
+                <div class="person-frame" id="personFrame" aria-label="빅나티 이미지">
+                  <img id="personImage" src="./bignautyflush_0000_레이어-2.png" alt="빅나티" />
+                  <div class="photo-fallback" id="photoFallback">
+                    <span>BIG</span>
+                    <span>NAUGHTY</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pedestal"></div>
+            <div class="base-shadow"></div>
+          </div>
+        </section>
+      </main>
+
+      <section class="video-section" aria-label="유튜브 영상 구역">
+        <div class="video-dock" id="videoDock">
+          <div class="video-dock-inner">
+            <p class="video-dock-label">official clip</p>
+            <div class="video-frame" id="youtubePlayer"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
